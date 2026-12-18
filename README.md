@@ -79,10 +79,10 @@ GitHub Pages при каждом пуше в `main` (и по кнопке `workf
    Change visibility → Public**), иначе бесплатный GitHub Pages для него
    недоступен.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-   Workflow пытается включить Pages сам (`enablement: true`), но это работает
-   не на всех тарифах.
-3. После изменения настроек запустить workflow заново: вкладка **Actions →
-   Deploy to GitHub Pages → Re-run jobs** или новый пуш в `main`.
+   Включить Pages автоматически из workflow нельзя: `configure-pages` требует
+   для этого токен с правами администратора, а `GITHUB_TOKEN` их не имеет.
+3. После включения Pages запустить workflow: вкладка **Actions → Deploy to
+   GitHub Pages → Re-run jobs** или новый пуш в `main`.
 
 ## Структура
 
