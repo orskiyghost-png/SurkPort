@@ -73,8 +73,16 @@ GitHub Pages. Для локальной разработки это учтено
 Workflow `.github/workflows/deploy.yml` собирает сайт и публикует `dist/` на
 GitHub Pages при каждом пуше в `main` (и по кнопке `workflow_dispatch`).
 
-Если Pages ещё не включены: **Settings → Pages → Build and deployment →
-Source: GitHub Actions**, затем запустить workflow.
+Что нужно один раз сделать в настройках репозитория:
+
+1. Репозиторий должен быть **публичным** (**Settings → General → Danger Zone →
+   Change visibility → Public**), иначе бесплатный GitHub Pages для него
+   недоступен.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+   Workflow пытается включить Pages сам (`enablement: true`), но это работает
+   не на всех тарифах.
+3. После изменения настроек запустить workflow заново: вкладка **Actions →
+   Deploy to GitHub Pages → Re-run jobs** или новый пуш в `main`.
 
 ## Структура
 
