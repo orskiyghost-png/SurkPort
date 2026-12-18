@@ -1,15 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import '@fontsource/unbounded/500.css';
-import '@fontsource/unbounded/600.css';
-import '@fontsource/unbounded/700.css';
-import '@fontsource/unbounded/800.css';
-import '@fontsource/onest/400.css';
-import '@fontsource/onest/500.css';
-import '@fontsource/onest/600.css';
-import '@fontsource/onest/700.css';
-import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/oranienbaum/400.css';
+import '@fontsource-variable/golos-text/wght.css';
 import '@fontsource/jetbrains-mono/500.css';
 
 import './styles/tokens.css';

@@ -13,7 +13,7 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D0E11' : '#F4F1EA');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#131210' : '#f2eee5');
     try {
       localStorage.setItem('surkov-theme', theme);
     } catch {

@@ -49,13 +49,14 @@ export function scrollToId(id: string): void {
   const el = document.getElementById(id);
   if (!el) return;
   if (lenis) {
-    lenis.scrollTo(el, { offset: id === 'top' ? 0 : -68, duration: 1.15 });
+    // Lenis already subtracts the element's CSS scroll-margin-top (the header height).
+    lenis.scrollTo(el, { offset: 0, duration: 1.15 });
   } else {
     el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }
 }
 
-/** Reference-counted scroll lock shared by the mobile menu and the case dialog. */
+/** Reference-counted scroll lock used by the mobile menu. */
 export function lockScroll(locked: boolean): void {
   lockCount = Math.max(0, lockCount + (locked ? 1 : -1));
   const on = lockCount > 0;

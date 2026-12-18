@@ -8,6 +8,34 @@
       "skillPath": "skills/animation-vocabulary/SKILL.md",
       "computedHash": "739710f32d704ecacd7fa639ded7cdc725db290c4e9fcca60b7fc9d6e6cfdc5a"
     },
+    "anti-ai-slop": {
+      "source": "Krirox/anti-ai-slop-skills",
+      "commit": "b7515139a58dd3076588a3981d3d6f8d4e5bb064",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "d1943cd7992564c465c2a678131aca902d6c9177db70775ebe223ca741f81789"
+    },
+    "anti-ai-slop-design": {
+      "source": "jalaalrd/anti-ai-slop-design",
+      "commit": "3fb971121c7a8dcd429ef51682a9840ade862c4e",
+      "sourceType": "github",
+      "skillPath": "skills/anti-ai-slop-design/SKILL.md",
+      "computedHash": "944976ec7623e4175d64a813d25ceeaa1b52a1c0f5337ecdda2442fd6db37e6f"
+    },
+    "anti-ai-slop-ui": {
+      "source": "rwcod/anti-ai-slop-ui",
+      "commit": "c0d1ecbc3833baa1fc8cae228925315ca1210ef1",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "bbed15ee1da19dddff7355caccaa889c681c2b6e121e8d8331c914cd77b31523"
+    },
+    "antislop-design": {
+      "source": "Vanszs/AntiSlopUI",
+      "commit": "3972e178b4d1a1b7c7da0dd35dee5d19250fd7c5",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "fc0cd71f17e0ba92cf88a68f7db1301e393423b36404fc71535e25758d2323f9"
+    },
     "designing-beautiful-websites": {
       "source": "tristanmanchester/agent-skills",
       "commit": "2b11ad44d295d6af3687c6b062474a50493fe41e",

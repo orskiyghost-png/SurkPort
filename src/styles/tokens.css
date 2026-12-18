@@ -1,138 +1,69 @@
 /* ==========================================================================
-   Design tokens — Material Design 3 semantic roles, shape, motion, layout.
-   Theme: «Фарфор и сигнал» — warm porcelain surfaces, signal orange primary,
-   cobalt secondary, acid-lime tertiary. Literal palette values live only here.
+   Tokens — «Типографский лист»: paper, ink, one cinnabar accent.
+   Editorial print direction: no gradients, no blur, no glow, no shadows.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* --- M3 color roles: light --- */
-  --md-sys-color-primary: #ff5a1f;
-  --md-sys-color-on-primary: #1c0a03;
-  --md-sys-color-primary-container: #ffd9cc;
-  --md-sys-color-on-primary-container: #3a0d00;
-  --md-sys-color-secondary: #2f4bff;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #dde3ff;
-  --md-sys-color-on-secondary-container: #00115c;
-  --md-sys-color-tertiary: #4e6b00;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #d6f5a1;
-  --md-sys-color-on-tertiary-container: #1b2e00;
-  --md-sys-color-error: #b3261e;
-  --md-sys-color-on-error: #ffffff;
+  --bg: #f2eee5;
+  --bg-elev: #e9e3d7;
+  --fg: #15130f;
+  --fg-muted: #59544a;
+  --rule: rgba(21, 19, 15, 0.16);
+  --rule-strong: rgba(21, 19, 15, 0.42);
+  --accent: #d43a1c;
+  --accent-ink: #ab270c;
 
-  --md-sys-color-surface: #f4f1ea;
-  --md-sys-color-surface-dim: #e6e0d5;
-  --md-sys-color-surface-bright: #fcfaf5;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f8f5ef;
-  --md-sys-color-surface-container: #efeadf;
-  --md-sys-color-surface-container-high: #e8e2d7;
-  --md-sys-color-surface-container-highest: #dfd8cb;
-  --md-sys-color-on-surface: #131416;
-  --md-sys-color-on-surface-variant: #4d5057;
-  --md-sys-color-outline: #7a7c82;
-  --md-sys-color-outline-variant: #cfc8bb;
-  --md-sys-color-inverse-surface: #131416;
-  --md-sys-color-inverse-on-surface: #f4f1ea;
-  --md-sys-color-inverse-primary: #ffb59c;
-  --md-sys-color-scrim: #08090b;
+  --panel: #171512;
+  --panel-fg: #f2eee5;
+  --panel-muted: #b4ae9f;
+  --panel-rule: rgba(242, 238, 229, 0.2);
+  --panel-accent: #ff7657;
 
-  /* Supporting roles derived from the palette */
-  --accent-ink: #b3300a;
-  --header-surface: rgba(244, 241, 234, 0.72);
-  --panel-surface: #111216;
-  --panel-on-surface: #f4f1ea;
-  --panel-muted: #b9b7b2;
-  --panel-outline: rgba(244, 241, 234, 0.22);
-  --blob-opacity: 0.55;
-  --grain-opacity: 0.055;
-  --cover-tint: rgba(19, 20, 22, 0.35);
-
-  /* --- Shape scale (M3) --- */
-  --shape-xs: 4px;
-  --shape-sm: 8px;
-  --shape-md: 12px;
-  --shape-lg: 16px;
-  --shape-xl: 28px;
-  --shape-2xl: 40px;
-  --shape-full: 999px;
-  --shape-card: 28px;
-  --shape-cut: 8px;
-
-  /* --- Elevation --- */
-  --elev-1: 0 1px 2px rgba(19, 20, 22, 0.08), 0 1px 3px 1px rgba(19, 20, 22, 0.06);
-  --elev-2: 0 2px 6px rgba(19, 20, 22, 0.1), 0 1px 2px rgba(19, 20, 22, 0.08);
-  --elev-3: 0 10px 28px rgba(19, 20, 22, 0.14), 0 3px 8px rgba(19, 20, 22, 0.08);
-  --elev-4: 0 24px 64px rgba(8, 9, 11, 0.28), 0 8px 20px rgba(8, 9, 11, 0.16);
-
-  /* --- Motion (M3 expressive-inspired easing) --- */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-spring: cubic-bezier(0.34, 1.46, 0.64, 1);
-  --dur-short: 180ms;
-  --dur-medium: 380ms;
-  --dur-long: 680ms;
+  --selection-bg: #d43a1c;
+  --selection-fg: #f8f4ec;
 
   /* --- Type --- */
-  --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
-  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Oranienbaum', Georgia, 'Times New Roman', serif;
+  --font-body: 'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* --- Layout --- */
-  --container-max: 1440px;
-  --gutter: clamp(20px, 4vw, 64px);
-  --grid-gap: clamp(12px, 1.6vw, 24px);
-  --header-h: 84px;
-  --section-gap: clamp(76px, 10vw, 148px);
-  --focus-color: var(--md-sys-color-on-surface);
+  --container-max: 1400px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --grid-gap: clamp(16px, 2vw, 28px);
+  --header-h: 72px;
+  --section-gap: clamp(72px, 9vw, 132px);
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 140ms;
+  --dur-reveal: 420ms;
+
+  --focus-color: #ab270c;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --md-sys-color-primary: #ff8a61;
-  --md-sys-color-on-primary: #2a0b00;
-  --md-sys-color-primary-container: #5a1b00;
-  --md-sys-color-on-primary-container: #ffd9cc;
-  --md-sys-color-secondary: #a8b8ff;
-  --md-sys-color-on-secondary: #00115c;
-  --md-sys-color-secondary-container: #1b2f8a;
-  --md-sys-color-on-secondary-container: #dde3ff;
-  --md-sys-color-tertiary: #c6f26b;
-  --md-sys-color-on-tertiary: #1b2e00;
-  --md-sys-color-tertiary-container: #324a00;
-  --md-sys-color-on-tertiary-container: #d6f5a1;
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
+  --bg: #131210;
+  --bg-elev: #1c1a16;
+  --fg: #ece7dc;
+  --fg-muted: #a6a092;
+  --rule: rgba(236, 231, 220, 0.17);
+  --rule-strong: rgba(236, 231, 220, 0.42);
+  --accent: #ff6b47;
+  --accent-ink: #ff8a6b;
 
-  --md-sys-color-surface: #0d0e11;
-  --md-sys-color-surface-dim: #08090b;
-  --md-sys-color-surface-bright: #1a1c20;
-  --md-sys-color-surface-container-lowest: #08090b;
-  --md-sys-color-surface-container-low: #121418;
-  --md-sys-color-surface-container: #17191e;
-  --md-sys-color-surface-container-high: #1e2127;
-  --md-sys-color-surface-container-highest: #272a32;
-  --md-sys-color-on-surface: #f4f1ea;
-  --md-sys-color-on-surface-variant: #b9b7b2;
-  --md-sys-color-outline: #8a8d94;
-  --md-sys-color-outline-variant: #34373f;
-  --md-sys-color-inverse-surface: #f4f1ea;
-  --md-sys-color-inverse-on-surface: #131416;
-  --md-sys-color-inverse-primary: #b3300a;
-  --md-sys-color-scrim: #050608;
+  --panel: #1d1b17;
+  --panel-fg: #f2eee5;
+  --panel-muted: #b4ae9f;
+  --panel-rule: rgba(242, 238, 229, 0.18);
+  --panel-accent: #ff7657;
 
-  --accent-ink: #ff9c78;
-  --header-surface: rgba(13, 14, 17, 0.72);
-  --blob-opacity: 0.42;
-  --grain-opacity: 0.07;
-  --cover-tint: rgba(8, 9, 11, 0.5);
+  --selection-bg: #ff6b47;
+  --selection-fg: #171512;
 
-  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
-  --elev-2: 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --elev-3: 0 10px 28px rgba(0, 0, 0, 0.5), 0 3px 8px rgba(0, 0, 0, 0.35);
-  --elev-4: 0 24px 64px rgba(0, 0, 0, 0.6), 0 8px 20px rgba(0, 0, 0, 0.4);
+  --focus-color: #ff8a6b;
 }

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { contacts, navItems } from '../data/site';
 import { lockScroll, scrollToId } from '../lib/scroll';
 import type { Theme } from '../hooks/useTheme';
-import { ArrowUpRight, CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons';
 
 interface HeaderProps {
   theme: Theme;
@@ -10,20 +9,12 @@ interface HeaderProps {
 }
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
-  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const sections = navItems
@@ -37,12 +28,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
     );
     sections.forEach((section) => observer.observe(section));
 
     const clear = () => {
-      if (window.scrollY < window.innerHeight * 0.5) setActive('');
+      if (window.scrollY < window.innerHeight * 0.55) setActive('');
     };
     window.addEventListener('scroll', clear, { passive: true });
     return () => {
@@ -51,12 +42,12 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     };
   }, []);
 
-  // Lock the page while the mobile menu is open and manage focus.
+  // Lock the page while the mobile menu is open and keep focus inside it.
   useEffect(() => {
     if (!open) {
       if (wasOpen.current) {
         wasOpen.current = false;
-        hamburgerRef.current?.focus({ preventScroll: true });
+        menuButtonRef.current?.focus({ preventScroll: true });
       }
       return;
     }
@@ -95,9 +86,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
     };
   }, [open]);
 
-  // Close the menu if the viewport grows to desktop width.
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1081px)');
+    const query = window.matchMedia('(min-width: 901px)');
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -108,41 +98,27 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   const handleNav = useCallback((event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     const isMenu = Boolean(event.currentTarget.closest('.mobile-menu'));
-    if (isMenu) {
-      setOpen(false);
-      window.setTimeout(() => {
-        scrollToId(id);
-        window.history.replaceState(null, '', id === 'top' ? window.location.pathname : `#${id}`);
-      }, 90);
-    } else {
+    const go = () => {
       scrollToId(id);
       window.history.replaceState(null, '', id === 'top' ? window.location.pathname : `#${id}`);
+    };
+    if (isMenu) {
+      setOpen(false);
+      window.setTimeout(go, 90);
+    } else {
+      go();
     }
   }, []);
 
+  const themeAction = theme === 'dark' ? 'Светлая' : 'Тёмная';
   const themeLabel = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
 
   return (
     <>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className="header">
         <div className="container header__inner">
-          <a href="#top" className="brand" onClick={(event) => handleNav(event, 'top')} aria-label="Сурков Артём — на главную">
-            <span className="brand__mark" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="40" height="40">
-                <rect width="64" height="64" rx="18" fill="var(--md-sys-color-primary)" />
-                <path
-                  d="M43 20.5c-4.6-4.6-21-5-21 5.8 0 11.4 22.5 6.6 22.5 18.2 0 9.7-15.4 10.6-23 4.2"
-                  fill="none"
-                  stroke="var(--md-sys-color-on-primary)"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-            <span className="brand__text">
-              <span className="brand__name">Сурков</span>
-              <span className="brand__sub label">Портфолио · 2026</span>
-            </span>
+          <a href="#top" className="brand" onClick={(event) => handleNav(event, 'top')}>
+            Сурков Артём
           </a>
 
           <nav className="header__nav" aria-label="Основная навигация">
@@ -163,30 +139,32 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           </nav>
 
           <div className="header__actions">
-            <button type="button" className="icon-btn theme-toggle" onClick={onToggleTheme} aria-label={themeLabel} title={themeLabel}>
-              <span className={`theme-toggle__icon ${theme === 'dark' ? 'is-sun' : 'is-moon'}`}>
-                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-              </span>
+            <button
+              type="button"
+              className="header__link theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={themeLabel}
+            >
+              {themeAction}
             </button>
             <a
-              className="btn btn--filled btn--sm header__cta"
+              className="header__write"
               href={contacts.telegram.href}
               target="_blank"
               rel="noopener noreferrer"
             >
               Написать
-              <ArrowUpRight className="icon-diagonal" />
             </a>
             <button
-              ref={hamburgerRef}
+              ref={menuButtonRef}
               type="button"
-              className="icon-btn header__burger"
+              className="header__menu-btn"
               aria-label="Открыть меню"
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen(true)}
             >
-              <MenuIcon />
+              Меню
             </button>
           </div>
         </div>
@@ -203,42 +181,42 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       >
         <div className="container mobile-menu__top">
           <span className="brand" aria-hidden="true">
-            <span className="brand__mark">
-              <svg viewBox="0 0 64 64" width="40" height="40">
-                <rect width="64" height="64" rx="18" fill="var(--md-sys-color-primary)" />
-                <path
-                  d="M43 20.5c-4.6-4.6-21-5-21 5.8 0 11.4 22.5 6.6 22.5 18.2 0 9.7-15.4 10.6-23 4.2"
-                  fill="none"
-                  stroke="var(--md-sys-color-on-primary)"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            Сурков Артём
           </span>
-          <button ref={closeRef} type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Закрыть меню">
-            <CloseIcon />
+          <button
+            ref={closeRef}
+            type="button"
+            className="mobile-menu__close"
+            onClick={() => setOpen(false)}
+          >
+            Закрыть
           </button>
         </div>
 
         <nav className="container mobile-menu__nav" aria-label="Мобильная навигация">
           {navItems.map((item, index) => (
-            <a key={item.id} href={`#${item.id}`} className="mobile-menu__link" onClick={(event) => handleNav(event, item.id)}>
-              <span className="mobile-menu__index label label--accent">0{index + 1}</span>
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="mobile-menu__link"
+              onClick={(event) => handleNav(event, item.id)}
+            >
+              <span className="label label--index">0{index + 1}</span>
               <span className="mobile-menu__label">{item.label}</span>
-              <ArrowUpRight className="mobile-menu__arrow" />
             </a>
           ))}
         </nav>
 
         <div className="container mobile-menu__foot">
-          <a href={contacts.telegram.href} target="_blank" rel="noopener noreferrer" className="btn btn--filled">
+          <a href={contacts.telegram.href} target="_blank" rel="noopener noreferrer">
             Telegram · {contacts.telegram.handle}
-            <ArrowUpRight className="icon-diagonal" />
           </a>
-          <a href={contacts.vk.href} target="_blank" rel="noopener noreferrer" className="btn btn--outlined">
+          <a href={contacts.vk.href} target="_blank" rel="noopener noreferrer">
             VK · {contacts.vk.handle}
           </a>
+          <button type="button" className="mobile-menu__theme" onClick={onToggleTheme} aria-label={themeLabel}>
+            {themeAction} тема
+          </button>
         </div>
       </div>
     </>
